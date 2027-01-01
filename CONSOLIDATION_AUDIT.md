@@ -66,3 +66,12 @@ Append-only project operations record. Add new dated entries; do not replace pri
 - The run stopped at the first repository (KAPTURA); the other three exports were not started. No ZIP or SHA-256 sidecar was produced by this attempt.
 - Corrected the shared exporter to use `.partial.zip` for the temporary archive while retaining collision refusal, post-compression file-existence checking, final rename, and cleanup limited to the temporary artifact.
 - The correction is source-committed but still requires a fresh execution on the user's Windows workstation. No ZIP is claimed as generated or verified.
+
+## 2027-01-01 — Full ZIP backup generated
+
+- The user executed the corrected exporter on Windows. The console reported `Verified ZIP` and a SHA-256 sidecar for this repository.
+- Filename: `RYODAN-ART-CONTEST_PUBLIC_FULL_BACKUP_20270101T133132Z.zip`.
+- Captured `main` commit: `3c061e1f52ad4539ae00e03c85acacbac34611a0`.
+- Recovery branch `backup/pre-consolidation-2027-01-01/main` passed the exporter's expected-SHA check at `424f133be3624d94196fa53f166f40a2df048ea6`.
+- Reported SHA-256: `912400af7119625a7e876a0ec58450bd8653940ce9c6642ec0452282f3d6cf0d`.
+- Local creation is recorded from the user's PowerShell transcript. Independent archive opening, sidecar comparison and mirror/tree inspection remain pending.
