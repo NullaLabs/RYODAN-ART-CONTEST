@@ -71,24 +71,30 @@
 ## 🏛️ Architecture
 
 ```
-E:\RYODAN_STUDIO/
+Repository root/
+├── audio/                          # Source audio and timing telemetry
+├── color_variants/                 # Curated color variants
+├── exports/                        # Generated media deliverables
+├── layers/ and layers_v2/           # Preserved compositing source layers
+├── previews/                       # Review renders
 ├── web/
-│   ├── index.html                  # 3D Glassmorphic HUD & Viewport
-│   ├── server.py                   # Local HTTP Server (Port 8080)
-│   ├── vendor/                     # Local Three.js (Zero CDN)
-│   ├── assets/                     # 25 High-Res 4K RGBA Layers & Audio
-│   └── src/
-│       ├── config/                 # StudioConfig (FFT bands, layers, timings)
-│       ├── api/                    # AudioEngine (Web Audio Analyser & Flux)
-│       ├── render/                 # Shaders & VisualizerRenderer
-│       ├── ui/                     # HUD Controller & Web Margin Waves
-│       └── boot/                   # App Bootstrap & Responsive Loop
-├── render_webgl_gpu_4k.cjs         # Deterministic Puppeteer->FFmpeg 4K Exporter
-└── capture_studio.cjs              # Headless Retina Verification Capture
+│   ├── index.html                  # WebGL studio entry point
+│   ├── server.py                   # Loopback-only local HTTP server
+│   ├── vendor/                     # Vendored browser dependencies
+│   ├── assets/                     # Runtime/download assets
+│   └── src/                        # Studio application modules
+├── capture_studio.cjs              # Browser capture helper
+├── render_webgl_gpu_4k.cjs         # Puppeteer + FFmpeg GPU export helper
+└── package.json                    # Local tooling scripts and dependencies
 ```
 
 ---
 
-## 📜 Credits & License
+## 📜 Credits
+
 - **Visual Conception & Engineering:** Blackbeard (@steveblackbeard // @kreatosvortex)
 - **Sovereign Engine:** Ethernium Ecosystem
+
+## Licensing Status
+
+No repository-level license is currently granted. Public visibility does not itself grant permission to use, modify or redistribute the artwork, audio, source assets or exports. See [RIGHTS_AND_ATTRIBUTION.md](RIGHTS_AND_ATTRIBUTION.md) before reuse. The project must not be described as Open Source until rights and a license are explicitly resolved.
