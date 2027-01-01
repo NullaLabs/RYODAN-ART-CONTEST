@@ -5,22 +5,45 @@
  * - OPTIMIZADOR GRAFICO & UPSKALETOR: Spatial-Temporal Wavelet Stabilization (hqdn3d) + Subpixel Edge Unsharp Masking
  * - NVIDIA NVENC Hardware Spatial-AQ & Temporal-AQ for ultra-compact 4K/2K MP4 & Subpixel LZW GIF
  */
-const puppeteer = require('C:/Users/esenc/.gemini/antigravity/scratch/node_modules/puppeteer-core');
+const puppeteer = require('puppeteer-core');
 const { spawn } = require('child_process');
 const fs = require('fs');
+const path = require('path');
+
+const PROJECT_ROOT = __dirname;
+const EXPORT_DIR = path.resolve(PROJECT_ROOT, process.env.RYODAN_EXPORT_DIR || 'exports');
+const resolveProjectPath = (envName, fallback) => path.resolve(PROJECT_ROOT, process.env[envName] || fallback);
 
 async function renderWebGL4KVideo() {
   const tStart = Date.now();
-  const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-  const url = 'http://127.0.0.1:8080/index.html';
-  const telemetryPath = 'E:\\RYODAN_STUDIO\\audio\\telemetry_30fps.json';
-  const audioWav = 'E:\\RYODAN_STUDIO\\audio\\space_maeve.wav';
-  const outMp4_4K = 'E:\\RYODAN_STUDIO\\exports\\RYODAN_SPACE_MAEVE_4K_MASTER.mp4';
-  const outMp4_2K = 'E:\\RYODAN_STUDIO\\exports\\RYODAN_SPACE_MAEVE_2K_ULTRA_LIGHT.mp4';
-  const outGif = 'E:\\RYODAN_STUDIO\\exports\\RYODAN_SPACE_MAEVE_HIGH_QUALITY.gif';
-  const ffmpegExe = JSON.parse(fs.readFileSync('E:\\RYODAN_STUDIO\\audio\\ffmpeg_path.json', 'utf8')).ffmpeg;
+  const chromePath = process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH;
+  if (!chromePath) throw new Error('Set CHROME_PATH to a locally installed Chrome/Chromium executable.');
+  const url = process.env.RYODAN_STUDIO_URL || 'http://127.0.0.1:8080/index.html';
+  const telemetryPath = resolveProjectPath('RYODAN_TELEMETRY', 'audio/telemetry_30fps.json');
+  const audioWav = resolveProjectPath('RYODAN_AUDIO_FILE', 'audio/space_maeve.wav');
+  fs.mkdirSync(EXPORT_DIR, { recursive: true });
+  const outMp4_4K = path.join(EXPORT_DIR, 'RYODAN_SPACE_MAEVE_4K_MASTER.mp4');
+  const outMp4_2K = path.join(EXPORT_DIR, 'RYODAN_SPACE_MAEVE_2K_ULTRA_LIGHT.mp4');
+  const outGif = path.join(EXPORT_DIR, 'RYODAN_SPACE_MAEVE_HIGH_QUALITY.gif');
+  const ffmpegConfigPath = resolveProjectPath('RYODAN_FFMPEG_CONFIG', 'audio/ffmpeg_path.json');
+  let configuredFFmpeg = 'ffmpeg';
+  if (fs.existsSync(ffmpegConfigPath)) {
+    const ffmpegConfig = JSON.parse(fs.readFileSync(ffmpegConfigPath, 'utf8'));
+    if (typeof ffmpegConfig.ffmpeg === 'string' && ffmpegConfig.ffmpeg.trim()) {
+      configuredFFmpeg = ffmpegConfig.ffmpeg.trim();
+    }
+  }
+  const ffmpegExe = process.env.FFMPEG_PATH || configuredFFmpeg;
+
+  for (const inputPath of [telemetryPath, audioWav]) {
+    if (!fs.existsSync(inputPath)) throw new Error(`Required input not found: ${inputPath}`);
+  }
 
   const telemetry = JSON.parse(fs.readFileSync(telemetryPath, 'utf8'));
+  if (!Array.isArray(telemetry.frames) || telemetry.frames.length === 0 ||
+      !Number.isFinite(telemetry.fps) || telemetry.fps <= 0) {
+    throw new Error('Telemetry file must contain a non-empty frames array and a positive numeric fps.');
+  }
   const totalFrames = telemetry.frames.length;
 
   // 1. Recompute strictly monotonic C1-continuous variantIndex (zero modulo wraps, 2.15x drop surge)
@@ -177,10 +200,10 @@ async function renderWebGL4KVideo() {
   console.log(`✅ [2K QHD ULTRA-LIGHT MASTER COMPLETE]: ${outMp4_2K} (${size2K} MB)`);
 
   console.log('[6/6] Generating Transcendental Harmonic HD GIFs (1334x750 1:2 Native Scanline Ratio, 18 FPS)...');
-  const outGifTranscendental = 'E:\\RYODAN_STUDIO\\exports\\RYODAN_SPACE_MAEVE_TRANSCENDENTAL_HD.gif';
-  const tempRgb = 'E:\\RYODAN_STUDIO\\exports\\temp_hd_rgb.nut';
-  const tempPal = 'E:\\RYODAN_STUDIO\\exports\\temp_hd_pal.nut';
-  const palettePath = 'E:\\RYODAN_STUDIO\\exports\\palette.png';
+  const outGifTranscendental = path.join(EXPORT_DIR, 'RYODAN_SPACE_MAEVE_TRANSCENDENTAL_HD.gif');
+  const tempRgb = path.join(EXPORT_DIR, 'temp_hd_rgb.nut');
+  const tempPal = path.join(EXPORT_DIR, 'temp_hd_pal.nut');
+  const palettePath = path.join(EXPORT_DIR, 'palette.png');
 
   const runFFmpeg = (args) => new Promise(resolve => {
     const p = spawn(ffmpegExe, args, { stdio: 'ignore' });

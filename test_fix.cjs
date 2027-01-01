@@ -1,9 +1,13 @@
-const puppeteer = require('C:/Users/esenc/.gemini/antigravity/scratch/node_modules/puppeteer-core');
+const puppeteer = require('puppeteer-core');
 const path = require('path');
+const fs = require('fs');
+const PROJECT_ROOT = __dirname;
 
 async function testComparison() {
+  const chromePath = process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH;
+  if (!chromePath) throw new Error('Set CHROME_PATH to a locally installed Chrome/Chromium executable.');
   const browser = await puppeteer.launch({
-    executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    executablePath: chromePath,
     headless: 'new',
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--enable-webgl', '--ignore-gpu-blocklist', '--window-size=1920,1080']
   });
@@ -13,7 +17,8 @@ async function testComparison() {
   await page.goto('http://127.0.0.1:8080/index.html', { waitUntil: 'networkidle0' });
   await page.waitForFunction(() => window.ryodanApp && window.ryodanApp.renderer && window.ryodanApp.renderer.isLoaded);
 
-  const capturePath = path.join('E:', 'RYODAN_STUDIO', 'web', 'test_fix_capture.png');
+  const capturePath = path.resolve(process.env.RYODAN_CAPTURE_PATH || path.join(PROJECT_ROOT, 'web', 'test_fix_capture.png'));
+  fs.mkdirSync(path.dirname(capturePath), { recursive: true });
 
   await page.evaluate(() => {
     const app = window.ryodanApp;

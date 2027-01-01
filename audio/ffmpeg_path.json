@@ -1,1 +1,4 @@
-{"ffmpeg": "C:\\Users\\esenc\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe"}
+{
+  "ffmpeg": "ffmpeg",
+  "notes": "Uses FFmpeg from PATH by default. Override with the FFMPEG_PATH environment variable."
+}

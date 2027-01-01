@@ -1,0 +1,15 @@
+{
+  "name": "ryodan-space-mave-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local WebGL audio-reactive studio and deterministic capture/render utilities for RYODAN // SPACE MAVE.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "serve": "python web/server.py",
+    "capture": "node capture_studio.cjs",
+    "capture:test": "node test_fix.cjs",
+    "render:4k": "node render_webgl_gpu_4k.cjs"
+  },
+  "devDependencies": { "puppeteer-core": "26.3.0" }
+}

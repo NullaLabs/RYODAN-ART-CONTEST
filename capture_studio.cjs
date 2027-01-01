@@ -1,10 +1,15 @@
-const puppeteer = require('C:/Users/esenc/.gemini/antigravity/scratch/node_modules/puppeteer-core');
+const puppeteer = require('puppeteer-core');
 const path = require('path');
+const fs = require('fs');
+const PROJECT_ROOT = __dirname;
 
 async function testWebStudio() {
-  const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-  const url = 'http://127.0.0.1:8080/index.html';
-  const outPath = path.join('E:', 'RYODAN_STUDIO', 'web', 'studio_live_capture.png');
+  const chromePath = process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH;
+  if (!chromePath) throw new Error('Set CHROME_PATH to a locally installed Chrome/Chromium executable.');
+
+  const url = process.env.RYODAN_STUDIO_URL || 'http://127.0.0.1:8080/index.html';
+  const outPath = path.resolve(process.env.RYODAN_CAPTURE_PATH || path.join(PROJECT_ROOT, 'web', 'studio_live_capture.png'));
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
 
   console.log('[1/4] Launching Headless Chrome with GPU WebGL...');
   const browser = await puppeteer.launch({

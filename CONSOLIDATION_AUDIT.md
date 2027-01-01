@@ -1,0 +1,44 @@
+# Consolidation Audit Log
+
+Append-only project operations record. Add new dated entries; do not replace prior entries or treat this as a release/version log.
+
+## 2027-01-01 — Public repository baseline and portability/security consolidation
+
+### Baseline and recovery
+- Repository: `NullaLabs/RYODAN-ART-CONTEST`
+- Default branch: `main`
+- Pre-change commit: `424f133be3624d94196fa53f166f40a2df048ea6`
+- Verified recovery branch: `backup/pre-consolidation-2027-01-01/main`
+- Recovery branch points to the exact pre-change commit.
+- Recursive baseline tree: 208 entries; tree was not truncated.
+- The baseline had 37 groups of duplicate Git blobs. Many represent deliberate source-layer/runtime copies, not redundant trash.
+- Several media files are large; the largest observed file was a 98,721,387-byte GIF.
+
+### Findings
+- No repository-level `LICENSE` was present.
+- `audio/ffmpeg_path.json` exposed a machine-specific Windows path including a local profile name.
+- `capture_studio.cjs`, `test_fix.cjs`, `render_webgl_gpu_4k.cjs` and `web/server.py` contained absolute Windows paths.
+- `web/server.py` bound to `0.0.0.0` and enabled wildcard CORS although the static studio is served same-origin.
+- Capture/render tooling depended on a Puppeteer installation in an external local scratch directory.
+- The project contains creative source layers, runtime copies, preview outputs, exports and audio; hash-identical files can be required by runtime or download URLs.
+
+### Applied changes
+- Replaced machine-specific FFmpeg configuration with a portable PATH default and `FFMPEG_PATH` override.
+- Refactored capture/render scripts to use `puppeteer-core`, `CHROME_PATH`, repository-relative paths and environment-variable overrides.
+- Added root `package.json` with explicit `puppeteer-core@26.3.0` dependency and command entry points.
+- Made the local server resolve its web root relative to the repository, bind to loopback by default, and stop enabling wildcard CORS.
+- Added `ASSET_CATALOG.md`, `LOCAL_TOOLING.md`, and `RIGHTS_AND_ATTRIBUTION.md` to classify assets, document setup, and gate licensing.
+- No art layers, runtime assets, audio, exported works or historical source files were removed or renamed.
+
+### Validation and limits
+- The scripts and config were reviewed and refactored at source level; no rendering, browser automation or local server was executed in this operation.
+- No binary export, Git LFS migration, Pages deployment or workflow dispatch was performed.
+- `puppeteer-core@26.3.0` is pinned; its package metadata requires Node.js 22.12 or newer.
+- A clean checkout must run `npm install`, start the local server, exercise both capture helpers, and validate FFmpeg/NVENC on supported hardware before the tooling can be called empirically verified.
+- The project is not yet Open Source: license/rights review remains a release blocker.
+
+### Follow-ups
+- Verify vendored Three.js license notices and any other third-party assets.
+- Review ownership and contest terms for all artwork/audio.
+- Establish reproducible render environment and output hash manifests.
+- Consider external release hosting or Git LFS for future large artifacts after confirming GitHub Pages compatibility.
