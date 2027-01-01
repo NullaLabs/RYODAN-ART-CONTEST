@@ -58,3 +58,11 @@ Append-only project operations record. Add new dated entries; do not replace pri
 - Added a clear licensing-status notice: no repository-level license is granted; public visibility is not an Open Source grant.
 - Added the cross-repository append-only audit, recovery manifest and local full-backup exporter documentation/script to this repository.
 - Full ZIPs have not yet been created. The exporter is committed for local use and must verify recovery branch SHAs before creating any archive.
+
+
+## 2027-01-01 — PowerShell backup export correction
+
+- The user ran the committed full-backup exporter on Windows. KAPTURA mirror cloning and exact `main` tree export completed, but `Compress-Archive` rejected the temporary destination because its filename ended in `.partial` rather than `.zip`.
+- The run stopped at the first repository (KAPTURA); the other three exports were not started. No ZIP or SHA-256 sidecar was produced by this attempt.
+- Corrected the shared exporter to use `.partial.zip` for the temporary archive while retaining collision refusal, post-compression file-existence checking, final rename, and cleanup limited to the temporary artifact.
+- The correction is source-committed but still requires a fresh execution on the user's Windows workstation. No ZIP is claimed as generated or verified.
