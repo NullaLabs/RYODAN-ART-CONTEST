@@ -42,3 +42,11 @@ Append-only project operations record. Add new dated entries; do not replace pri
 - Review ownership and contest terms for all artwork/audio.
 - Establish reproducible render environment and output hash manifests.
 - Consider external release hosting or Git LFS for future large artifacts after confirming GitHub Pages compatibility.
+
+
+## 2027-01-01 — Local server smoke verification
+
+- Re-read the committed `web/server.py` and parsed its Python syntax successfully.
+- Executed the equivalent `DualStackServer` binding path on a temporary loopback port (`127.0.0.1`) and closed it successfully.
+- The test did not serve project assets, invoke Puppeteer, render media, or access external interfaces.
+- Browser capture and GPU rendering remain unverified until run on a clean environment with Chrome/Chromium, FFmpeg and supported NVENC hardware.
