@@ -50,3 +50,11 @@ Append-only project operations record. Add new dated entries; do not replace pri
 - Executed the equivalent `DualStackServer` binding path on a temporary loopback port (`127.0.0.1`) and closed it successfully.
 - The test did not serve project assets, invoke Puppeteer, render media, or access external interfaces.
 - Browser capture and GPU rendering remain unverified until run on a clean environment with Chrome/Chromium, FFmpeg and supported NVENC hardware.
+
+
+## 2027-01-01 — Documentation and backup packaging alignment
+
+- Replaced the old machine-specific root path in the README architecture diagram with repository-relative project paths.
+- Added a clear licensing-status notice: no repository-level license is granted; public visibility is not an Open Source grant.
+- Added the cross-repository append-only audit, recovery manifest and local full-backup exporter documentation/script to this repository.
+- Full ZIPs have not yet been created. The exporter is committed for local use and must verify recovery branch SHAs before creating any archive.
